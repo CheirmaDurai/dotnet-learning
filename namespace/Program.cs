@@ -2,7 +2,7 @@ using System;
 
 namespace DotnetLearning
 {
-    public class Employee
+    class Employee
     {
         protected string FirstName = "Cheirmadurai";
         protected string LastName = "Thangaraja";
