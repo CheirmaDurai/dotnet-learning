@@ -1,4 +1,5 @@
-﻿using IM_InheritanceExercise;
+﻿using System.Reflection.Metadata;
+using IM_InheritanceExercise;
 
 class Program
 {
@@ -18,8 +19,21 @@ class Program
         rectangle.Draw();
         Console.WriteLine("####################");
         Triangle triangle = new Triangle();
-        //triangle.getColor();
+        triangle.getColor();
         triangle.Draw();
+
+        // Upcasting
+        Shape shape = triangle;
+        shape.setColor("red");
+        shape.getColor();
+        triangle.getColor(); // This will also show the updated color since circle and shape reference the same object
+
+        // Downcasting
+        Triangle triangle1 = (Triangle)shape;
+        triangle1.setColor("grey");
+        triangle1.getColor();
+        shape.getColor(); // This will also show the updated color since triangle1 and shape reference the same object
+        triangle.getColor(); // This will also show the updated color since triangle1 and triangle reference the same object
 
     }
 }

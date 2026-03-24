@@ -20,6 +20,11 @@ namespace IM_InheritanceExercise
             Console.WriteLine("Color of the shape is: {0}", _color);
         }
 
+        public void setColor(string color)
+        {
+            _color = color;
+        }
+
         public virtual void Draw()
         {
             Console.WriteLine("Drawing a shape");
