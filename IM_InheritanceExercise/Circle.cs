@@ -29,7 +29,7 @@ namespace IM_InheritanceExercise
             Console.WriteLine("Circle constructor with parameters called");
         }
 
-        public void Draw()
+        public override void Draw()
         {
             Console.WriteLine("Drawing a circle");
         }

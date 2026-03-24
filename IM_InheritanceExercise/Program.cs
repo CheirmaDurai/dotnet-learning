@@ -17,6 +17,9 @@ class Program
         rectangle.getColor();
         rectangle.Draw();
         Console.WriteLine("####################");
+        Triangle triangle = new Triangle();
+        //triangle.getColor();
+        triangle.Draw();
 
     }
 }

@@ -8,7 +8,7 @@ namespace IM_InheritanceExercise
             Console.WriteLine("Rectangle constructor called");
         }
 
-        public void Draw()
+        public override void Draw()
         {
             Console.WriteLine("Drawing a rectangle");
         }
