@@ -1,5 +1,4 @@
-﻿using System.Reflection.Metadata;
-using IM_InheritanceExercise;
+﻿using IM_InheritanceExercise;
 
 class Program
 {
