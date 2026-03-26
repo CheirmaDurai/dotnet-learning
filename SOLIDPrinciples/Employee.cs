@@ -6,12 +6,10 @@ namespace SOLIDPrinciples
         private string? _lastName;
         private string? _position;
         private decimal _salary;
-        private readonly ITaxCalculator _taxCalculator;
         private readonly ILogger _logger;
 
-        public Employee(ITaxCalculator taxCalculator, ILogger logger)
+        public Employee(ILogger logger)
         {
-            _taxCalculator = taxCalculator;
             _logger = logger;
         }
 
@@ -48,11 +46,6 @@ namespace SOLIDPrinciples
         public decimal GetSalary()
         {
             return _salary;
-        }
-
-        public decimal CalculateTax()
-        {
-            return _taxCalculator.CalculateTax(GetSalary());
         }
     }
 }

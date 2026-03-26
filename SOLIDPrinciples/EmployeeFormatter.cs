@@ -4,7 +4,8 @@ namespace SOLIDPrinciples
     {
         public string FormatEmployeeDetails(IEmployee employee, ITaxCalculator taxCalculator)
         {
-            return $"Name: {employee.GetName()}, Salary: {employee.GetSalary():C}, Tax: {taxCalculator.CalculateTax(employee.GetSalary()):C}";
+            decimal taxAmount = taxCalculator.CalculateTax(employee.GetSalary());
+            return $"Name: {employee.GetName()}, Salary: {employee.GetSalary():C}, Tax: {taxAmount:C}";
         }
     }
 }

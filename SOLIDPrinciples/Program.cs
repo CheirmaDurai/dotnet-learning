@@ -8,10 +8,11 @@ class Program
         logger.Info("Application started.");
         try
         {
-            ITaxCalculator taxCalculator = new TaxCalculator(logger);
+            TaxCalculator taxCalculator = new TaxCalculator(logger);
             EmployeeFormatter formatter = new EmployeeFormatter();
+
             // Employee 1: Valid salary, should calculate tax and log debug message.
-            Employee mani = new Employee(taxCalculator, logger);
+            Employee mani = new Employee(logger);
             mani.SetFirstName("Mani");
             mani.SetLastName("Kandan");
             mani.SetPosition("Software Engineer");
@@ -19,7 +20,7 @@ class Program
             Console.WriteLine(formatter.FormatEmployeeDetails(mani, taxCalculator));
 
             // Employee 2: Tax calculation with no salary, should add error message in log file.
-            Employee raju = new Employee(taxCalculator, logger);
+            Employee raju = new Employee(logger);
             raju.SetFirstName("Raju");
             raju.SetLastName("Kumar");
             raju.SetPosition("Senior Software Engineer");
