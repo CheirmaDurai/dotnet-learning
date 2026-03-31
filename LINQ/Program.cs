@@ -6,6 +6,14 @@
         {
             var basicLINQ = new BasicLINQ();
             basicLINQ.Samples();
+
+            // Immediate and Deferred execution types
+            var executionTypes = new ExecutionTypes();
+            executionTypes.Samples();
+
+            // Anonymous and Person class extraction from LINQ
+            var objectExtraction = new ObjectExtraction();
+            objectExtraction.Samples();
         }
     }
 }

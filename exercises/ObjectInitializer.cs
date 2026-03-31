@@ -8,7 +8,7 @@ class Employee
     {
         Name = "Cheirmadurai";
         Department = string.Empty;
-        Console.WriteLine("Employee Name:" + Name);
+        Console.WriteLine($"Employee Name defined in constructor: { Name }");
     }
 }
 
@@ -16,6 +16,7 @@ class Program
 {
     public static void Main()
     {
+        // Employee constructor called before the object initialization
         var employee = new Employee
         {
             Name = "Durai",
@@ -23,7 +24,7 @@ class Program
             Department = "Development"
         };
 
-        Console.WriteLine("Employee Details:");
+        Console.WriteLine("Employee Details after object initialization:");
         Console.WriteLine("Name: " + employee.Name);
         Console.WriteLine("Age: " + employee.Age);
         Console.WriteLine("Department: " + employee.Department);
