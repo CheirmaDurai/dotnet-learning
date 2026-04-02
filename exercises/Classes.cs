@@ -4,7 +4,7 @@ namespace Classes
 {
     class Employee
     {
-        // Auto-implemented property for Name. Default compiler will create a private backing field(_name) for this property.
+        // Auto-implemented property for Name. By default compiler will create a private backing field(_name) for this property.
         public string Name{ get; set; }
 
         // get and set accessors for Department with validation
@@ -44,6 +44,8 @@ namespace Classes
                 }
             } 
         }
+
+        // Read-only field
         public int Age
         {
             get

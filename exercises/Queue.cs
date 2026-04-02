@@ -30,5 +30,17 @@ class QueueExample
         {
             Console.WriteLine($"Queue item: {item}"); 
         }
+
+        Stack stack = new Stack();
+        // Inserting the elements into the Stack
+        stack.Push("C#");
+        stack.Push("PHP");
+        stack.Push("Perl");
+        stack.Push("Java");
+        stack.Push("C");
+        Console.WriteLine($"Stack count: {stack.Count}");
+
+        Console.WriteLine($"Stack last item {stack.Pop()}");
+        Console.WriteLine($"Stack count: {stack.Count}");
     }
 }

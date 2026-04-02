@@ -34,5 +34,22 @@ class Program
         shape.getColor(); // This will also show the updated color since triangle1 and shape reference the same object
         triangle.getColor(); // This will also show the updated color since triangle1 and triangle reference the same object
 
+        // Upcasting
+        var shapes = new List<Shape>()
+        {
+            new Circle(),
+            new Rectangle(),
+            new Triangle()
+        };
+        foreach(var element in shapes)
+        {
+            Console.WriteLine(element.GetType());
+            element.Draw();
+        }
+
+        // Abstract class example
+        ChildExtendsAbstract privateClassObject = ChildExtendsAbstract.GetInstance("hello");
+        privateClassObject.DisplayItem(); // Public method in abstract class
+        privateClassObject.Display(); // Abstract method
     }
 }
