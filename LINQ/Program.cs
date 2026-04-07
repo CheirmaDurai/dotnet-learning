@@ -14,6 +14,9 @@
             // Anonymous and Person class extraction from LINQ
             var objectExtraction = new ObjectExtraction();
             objectExtraction.Samples();
+
+            var groupBy = new GroupBy();
+            groupBy.Samples();
         }
     }
 }
