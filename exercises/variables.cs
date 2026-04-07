@@ -12,6 +12,7 @@ Console.WriteLine("Number: " + number);
 Console.WriteLine("First Name: " + FirstName);
 Console.WriteLine("Price: " + price);
 Console.WriteLine("Weight: " + weight);
+Console.WriteLine("First character of name: " + FirstName[0]);
 
 // Array is non-primitive type (i.e: referency type)
 string[] ArrName = FirstName.Split(" ");

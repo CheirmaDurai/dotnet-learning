@@ -1,85 +1,29 @@
 using System;
+using System.Collections;
 
 class Program
 {
-    public static void SortNumbers()
+    public static void ArrListExample()
     {
-        var i = 5;
-        var numbers = new List<int>();
-        Console.WriteLine("Enter {0} numbers to sort:", i);
-        while(i > 0)
+        // ArrayList is a non-generic collection that can hold items of any type.
+        // It stores elements as objects, which means that when you add a value type (like int, double, etc.) to an ArrayList,
+        // it is boxed (wrapped in an object). When you retrieve the value, it needs to be unboxed back to its original type.
+        ArrayList list = new ArrayList();
+        list.Add(1); // Boxing happens here. Implicit conversion of value type to object type
+        list.Add("Hello");
+        list.Add(3.14);
+        
+        Console.WriteLine("ArrayList contents:");
+        foreach (var item in list)
         {
-            var input = Console.ReadLine();
-            if (string.IsNullOrWhiteSpace(input))
-            {
-                Console.WriteLine("Please enter a valid number.");
-                continue;
-            }
-            else if (numbers.Contains(Convert.ToInt32(input)))
-            {
-                Console.WriteLine("Duplicate number entered. Please enter a unique number.");
-                continue;
-            }
-            numbers.Add(Convert.ToInt32(input));
-            i--;
-        }
-        
-        numbers.Sort();
-        
-        Console.WriteLine("Sorted numbers: " + string.Join(", ", numbers));
-    }
-
-    public static void ReverseName()
-    {
-        Console.Write("Enter your name: ");
-        var name = Console.ReadLine();
-        var reversedName = string.Empty;
-        
-        for (var i = name.Length - 1; i >= 0; i--)
-        {
-            reversedName += name[i];
-        }
-        
-        Console.WriteLine(string.Format("Reversed name: {0}", reversedName));
-    }
-
-    public static void DisplayLikes()
-    {
-        var names = new List<string>();
-        
-        while (true)
-        {
-            Console.Write("Enter the name (blank to exit):");
-            var input = Console.ReadLine();
-            if (string.IsNullOrWhiteSpace(input))
-            {
-                break;
-            }
-            names.Add(input);
+            Console.WriteLine($"{item.GetType()}: {item}");
         }
 
-        if (names.Count > 2)
-        {
-            Console.WriteLine(string.Format("{0}, {1} and {2} others like your post.", names[0], names[1], names.Count - 2));
-        }
-        else if (names.Count == 2)
-        {
-            Console.WriteLine(string.Format("{0} and {1} like your post.", names[0], names[1]));
-        }
-        else if (names.Count == 1)
-        {
-            Console.WriteLine(string.Format("{0} likes your post.", names[0]));
-        }
-        else
-        {
-            Console.WriteLine("No one likes your post.");
-        }
+        Console.WriteLine(2 + (int)list[0]); // Unboxing happens here. Explicit conversion of object type to value type
     }
 
     public static void Main()
     {
-        Program.DisplayLikes();
-        Program.ReverseName();
-        Program.SortNumbers();
+        Program.ArrListExample();
     }
 }
