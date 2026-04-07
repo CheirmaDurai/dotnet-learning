@@ -4,14 +4,28 @@ using System.Numerics;
 
 namespace DictionaryClass
 {
-    class Employee<T1>
+    class Role
+    {
+        public string Name { get; set; }
+        public string Description { get; set; }
+
+        public Role()
+        {
+            Name = string.Empty;
+            Description = string.Empty;
+        }
+    }
+
+    class Employee<T1, T4> where T4 : new()
     {
         public string? Name { get; set; }
         private Dictionary<string, T1> _deductionTypes;
-        
-        public Employee()
+        private T4 _role;
+
+        public Employee(T4 role)
         {
             this._deductionTypes = new Dictionary<string, T1>();
+            this._role = role;
         }
 
         public void AddDeductionType(string type, T1 amount)
@@ -35,7 +49,12 @@ namespace DictionaryClass
     {
         public static void Main()
         {
-            var employee = new Employee<decimal>();
+            var role = new Role()
+            {
+                Name = "Software Engineer",
+                Description = "Responsible for developing and maintaining software applications."
+            };
+            var employee = new Employee<decimal, Role>(role);
             employee.AddDeductionType("Tax", 5000.50m);
             employee.AddDeductionType("Health Insurance", 2000.75m);
             Console.WriteLine("Decimal Deduction Types:");
@@ -44,7 +63,7 @@ namespace DictionaryClass
                 Console.WriteLine($"Value Type: {deduction.Value.GetType().Name}, {deduction.Key} => {deduction.Value}");
             }
 
-            var employee2 = new Employee<int>();
+            var employee2 = new Employee<int, Role>(role);
             employee2.AddDeductionType("Tax", 5000);
             employee2.AddDeductionType("Health Insurance", 2000);
             Console.WriteLine("Integer Deduction Types:");
