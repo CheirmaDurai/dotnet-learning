@@ -4,7 +4,13 @@ using System.Numerics;
 
 namespace DictionaryClass
 {
-    class Role
+    interface IRole
+    {
+        public string Name { get; set; }
+        public string Description { get; set; }
+    }
+
+    class Role : IRole
     {
         public string Name { get; set; }
         public string Description { get; set; }
@@ -16,7 +22,7 @@ namespace DictionaryClass
         }
     }
 
-    class Employee<T1, T4> where T4 : new()
+    class Employee<T1, T4> where T4 : IRole, new()
     {
         public string? Name { get; set; }
         private Dictionary<string, T1> _deductionTypes;
@@ -42,6 +48,11 @@ namespace DictionaryClass
         public void GenericMethod<T2>(T2 value)
         {
             Console.WriteLine($"Value: {value}, Type: {value?.GetType().Name}");
+        }
+
+        public void DisplayRole()
+        {
+            Console.WriteLine($"Role: { _role.Name }, Description: { _role.Description }");
         }
     }
 
@@ -75,6 +86,8 @@ namespace DictionaryClass
             employee.GenericMethod("Hello, World!");
             employee.GenericMethod(12345);
             employee.GenericMethod(3.14);
+
+            employee.DisplayRole();
         }
     }
 }
