@@ -17,6 +17,9 @@
 
             var groupBy = new GroupBy();
             groupBy.Samples();
+
+            var joining = new Joining();
+            joining.Samples();
         }
     }
 }
