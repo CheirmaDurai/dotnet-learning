@@ -56,7 +56,7 @@ namespace LINQ
                             where p.Age >= 18
                             orderby p.Name, p.Age
                             // select new Votter() { Name = p.Name, Age = p.Age, StartedVotting = startedVotting };
-                            select new Votter(p.Name, p.Age, startedVotting);
+                            select new Votter(p.Name ?? "Unknown", p.Age, startedVotting);
             foreach(var i in votters)
             {
                 Console.WriteLine($"Type of an element: { i.GetType() }");

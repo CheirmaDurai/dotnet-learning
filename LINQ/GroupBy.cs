@@ -59,7 +59,7 @@ namespace LINQ
             // Group by multiple properties
             var groupWithInto = from e in employees
                             let workType = e.IsFullTime ? "Full Time" : "Part Time"
-                            orderby e.FirstName[0]
+                            orderby e.FirstName
                             group e by new {workType, e.Salary} into g
                             orderby g.Count()
                             select g;
