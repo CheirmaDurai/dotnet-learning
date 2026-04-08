@@ -1,9 +1,16 @@
+using System.Runtime.InteropServices;
+
 namespace Dispose
 {
     class Disposable : IDisposable
     {
         private bool _disposed = false;
-        public StreamWriter? _unManagedResource;
+        public StreamWriter? _managedResource;
+
+        // A pointer to 10 bytes allocated on the unmanaged heap.
+        private IntPtr _unmanagedResource = Marshal.AllocHGlobal(10);
+
+        ~Disposable() => Dispose(false);
         public void Dispose()
         {
             // Clean up resources here
@@ -19,9 +26,11 @@ namespace Dispose
             
             if (disposing)
             {
-                _unManagedResource?.Dispose();
-                _unManagedResource = null;
+                _managedResource?.Dispose();
+                _managedResource = null;
             }
+
+            Marshal.FreeHGlobal(_unmanagedResource);
             
             _disposed = true;
         }
@@ -37,10 +46,10 @@ namespace Dispose
             {
                 disposable = new Disposable
                 {
-                    _unManagedResource = new StreamWriter("../data.txt", true)
+                    _managedResource = new StreamWriter("../data.txt", true)
                 };
-                disposable._unManagedResource.WriteLine("Line 1");
-                disposable._unManagedResource.WriteLine("Line 2");
+                disposable._managedResource.WriteLine("Line 1");
+                disposable._managedResource.WriteLine("Line 2");
             }
             finally
             {

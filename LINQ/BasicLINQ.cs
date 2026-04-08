@@ -28,19 +28,19 @@ namespace LINQ
 
             List<Employee> employees =
             [
+                new Employee {FirstName = "Mani", LastName = "Murugan", IsFullTime = true, Salary = 35000},
                 new Employee {FirstName = "Cheirmadurai", LastName = "T", IsFullTime = true, Salary = 35000},
-                new Employee {FirstName = "Mani", LastName = "Murugan", IsFullTime = true, Salary = 30000},
                 new Employee {FirstName = "Pravin", LastName = "R", IsFullTime = true, Salary = 20000},
                 new Employee {FirstName = "Saravanan", LastName = "M", IsFullTime = true, Salary = 25000},
                 new Employee {FirstName = "Mari", LastName = "Muthu", IsFullTime = false, Salary = 50000}
             ];
             var result = from e in employees
-                            where e.IsFullTime == true && e.Salary > 25000
-                            orderby e.Salary
+                            where e.IsFullTime == true && e.Salary >= 25000
+                            orderby e.Salary, e.FirstName[0]
                             select e;
             foreach(var employee in result)
             {
-                Console.WriteLine($"Name: {string.Format($"{employee.FirstName} {employee.LastName}")}, Salary: {employee.Salary}");
+                Console.WriteLine($"Salary: {employee.Salary}, Name: {string.Format($"{employee.FirstName} {employee.LastName}")}");
             }
         }
     }
