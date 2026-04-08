@@ -8,32 +8,45 @@ namespace LINQ
         {
             var buyers = new List<Buyer>()
             {
-                new Buyer { Id = 1, Name = "Mano", City = "Chennai", State = "Tamil Nadu", Country = "India" },
-                new Buyer { Id = 2, Name = "Cheirmadurai", City = "Chennai", State = "Tamil Nadu", Country = "India" },
-                new Buyer { Id = 3, Name = "Pravin", City = "Bangalore", State = "Karnataka", Country = "India" },
-                new Buyer { Id = 4, Name = "Saravanan", City = "Chennai", State = "Tamil Nadu", Country = "India" },
-                new Buyer { Id = 5, Name = "Mari", City = "Bangalore", State = "Karnataka", Country = "India" }
+                new Buyer { Id = 1, Name = "Mano", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Buyer { Id = 2, Name = "Cheirmadurai", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Buyer { Id = 3, Name = "Pravin", Type = "Retailer", City = "Bangalore", State = "Karnataka", Country = "India" },
+                new Buyer { Id = 4, Name = "Saravanan", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Buyer { Id = 5, Name = "Mari", Type = "Retailer", City = "Bangalore", State = "Karnataka", Country = "India" }
             };
 
             var suppliers = new List<Supplier>()
             {
-                new Supplier { Id = 1, Name = "Supplier A", City = "Chennai", State = "Tamil Nadu", Country = "India" },
-                new Supplier { Id = 2, Name = "Supplier B", City = "Bangalore", State = "Karnataka", Country = "India" },
-                new Supplier { Id = 3, Name = "Supplier C", City = "Mumbai", State = "Maharashtra", Country = "India" },
-                new Supplier { Id = 4, Name = "Supplier D", City = "Chennai", State = "Tamil Nadu", Country = "India" },
-                new Supplier { Id = 5, Name = "Supplier E", City = "Bangalore", State = "Karnataka", Country = "India" }
+                new Supplier { Id = 1, Name = "Supplier A", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 2, Name = "Supplier B", Type = "Wholesaler", City = "Bangalore", State = "Karnataka", Country = "India" },
+                new Supplier { Id = 3, Name = "Supplier C", Type = "Retailer", City = "Mumbai", State = "Maharashtra", Country = "India" },
+                new Supplier { Id = 4, Name = "Supplier D", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 5, Name = "Supplier E", Type = "Retailer", City = "Bangalore", State = "Karnataka", Country = "India" }
             };
 
             // Inner Join
             var innerJoinResult =
                 from buyer in buyers
                 join supplier in suppliers on buyer.City equals supplier.City
+                orderby buyer.City, supplier.Name
                 select new { BuyerName= buyer.Name, SupplierName= supplier.Name, buyer.City };
-
+    
             Console.WriteLine("Inner Join Result:");
             foreach (var item in innerJoinResult)
             {
-                Console.WriteLine($"Buyer: {item.BuyerName}, Supplier: {item.SupplierName}, City: {item.City}");
+                Console.WriteLine($"City: {item.City}, Supplier: {item.SupplierName}, Buyer: {item.BuyerName}");
+            }
+
+            var compositeJoin = 
+                from buyer in buyers
+                join supplier in suppliers on new { buyer.City, buyer.Type } equals new { supplier.City, supplier.Type }
+                orderby buyer.City, supplier.Name
+                select new { Buyer = buyer, SupplierName = supplier.Name };
+
+            Console.WriteLine("Composite Join Result:");
+            foreach (var item in compositeJoin)
+            {
+                Console.WriteLine($"City: {item.Buyer.City}, Type: {item.Buyer.Type}, Supplier: {item.SupplierName}, Buyer: {item.Buyer.Name}");
             }
 
         }
