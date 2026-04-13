@@ -43,20 +43,51 @@ namespace LINQ
                 orderby buyer.City, supplier.Name
                 select new { Buyer = buyer, SupplierName = supplier.Name };
 
+            Console.WriteLine(new string('-', 75));
             Console.WriteLine("Composite Join Result:");
             foreach (var item in compositeJoin)
             {
                 Console.WriteLine($"City: {item.Buyer.City}, Type: {item.Buyer.Type}, Supplier: {item.SupplierName}, Buyer: {item.Buyer.Name}");
             }
 
-        var groupJoin = 
+            var groupJoin = 
                 from supplier in suppliers
                 join buyer in buyers on supplier.City equals buyer.City into buyerGroup
                 orderby buyerGroup.Count() descending, supplier.Name
-                select new { Supplier = supplier, Buyers = buyerGroup };
+                select new 
+                {
+                    Supplier = supplier,
+                    Buyers = buyerGroup.DefaultIfEmpty(
+                        new Buyer { Id = 0, Name = "No Buyers", Type = "N/A", City = supplier.City, State = supplier.State, Country = supplier.Country }
+                    )
+                };
 
+            Console.WriteLine(new string('-', 75));
             Console.WriteLine("Group Join Result:");
             foreach (var item in groupJoin)
+            {
+                Console.WriteLine($"Supplier City: {item.Supplier.City}, Supplier Name: {item.Supplier.Name}");
+                foreach (var buyer in item.Buyers)
+                {
+                    Console.WriteLine($"\tBuyer Name: { buyer.Name }");
+                }
+            }
+
+            var innerGroupJoin = 
+                from supplier in suppliers
+                join buyer in buyers on supplier.City equals buyer.City into buyerGroup
+                orderby buyerGroup.Count() descending, supplier.Name
+                select new
+                {
+                    Supplier = supplier,
+                    Buyers = from b in buyerGroup
+                                orderby b.Name
+                                select b
+                };
+
+            Console.WriteLine(new string('-', 75));
+            Console.WriteLine("Inner Group Join Result:");
+            foreach (var item in innerGroupJoin)
             {
                 Console.WriteLine($"Supplier City: {item.Supplier.City}, Supplier Name: {item.Supplier.Name}");
                 foreach ( var buyer in item.Buyers )
