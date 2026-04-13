@@ -33,39 +33,6 @@ namespace LINQ
 
             Console.WriteLine(new string('-', 75));
             buyers.ForEach(b => Console.WriteLine($"Name: { b.Name }"));
-
-            Console.WriteLine(new string('-', 75));
-            var groupedByCity = buyers.OrderBy(b => b.Name)
-                                .GroupBy(b => b.City)
-                                .OrderBy(g => g.Key);
-            foreach (var group in groupedByCity) {
-                Console.WriteLine($"City: { group.Key }");
-                foreach (var buyer in group)                {
-                    Console.WriteLine($"  Name: { buyer.Name }, Type: { buyer.Type }");
-                }
-            }
-
-            Console.WriteLine(new string('-', 75));
-            var groupedByMultipleKeys = buyers.OrderBy(b => b.Name)
-                                .GroupBy(b => new { b.City, b.Type })
-                                .OrderByDescending(g => g.Count());
-            foreach (var group in groupedByMultipleKeys) {
-                Console.WriteLine($"Key: { group.Key }");
-                foreach (var buyer in group)                {
-                    Console.WriteLine($"  Name: { buyer.Name }");
-                }
-            }
-
-            Console.WriteLine(new string('-', 75));
-            var groupByCustomKey = buyers.GroupBy(b => b.Type == "Retailer" ? "Retailers" : "Wholesalers")
-                                        .Select(g => new { Type = g.Key, Count = g.Count(), items = g })
-                                        .OrderByDescending(g => g.Count);
-            foreach (var group in groupByCustomKey) {
-                Console.WriteLine($"Key: { group.Type }, Count: { group.Count }");
-                foreach(var buyer in group.items)                {
-                    Console.WriteLine($"\tName: { buyer.Name }, City: { buyer.City }");
-                }
-            }
         }
     }
 }

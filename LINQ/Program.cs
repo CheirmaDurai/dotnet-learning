@@ -23,6 +23,9 @@
 
             var lambdaOperator = new LambdaOperator();
             lambdaOperator.Samples();
+
+            var lambdaGrouping = new LambdaGrouping();
+            lambdaGrouping.Samples();
         }
     }
 }
