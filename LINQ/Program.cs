@@ -26,6 +26,9 @@
 
             var lambdaGrouping = new LambdaGrouping();
             lambdaGrouping.Samples();
+
+            var lambdaJoining = new LambdaJoining();
+            lambdaJoining.Samples();
         }
     }
 }
