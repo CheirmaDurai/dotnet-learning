@@ -54,6 +54,24 @@ namespace LINQ
                 from supplier in suppliers
                 join buyer in buyers on supplier.City equals buyer.City into buyerGroup
                 orderby buyerGroup.Count() descending, supplier.Name
+                select new { Supplier = supplier, Buyers = buyerGroup };
+
+            Console.WriteLine(new string('-', 75));
+            Console.WriteLine("Group Join Result:");
+            foreach (var item in groupJoin)
+            {
+                Console.WriteLine($"Supplier City: {item.Supplier.City}, Supplier Name: {item.Supplier.Name}");
+                foreach ( var buyer in item.Buyers )
+                {
+                    Console.WriteLine($"\tBuyer Name: { buyer.Name }");
+                }
+            }
+
+            // Left outer join. The DefaultIfEmpty() method is used to achieve the left outer join behavior.
+            var leftOuterJoin = 
+                from supplier in suppliers
+                join buyer in buyers on supplier.City equals buyer.City into buyerGroup
+                orderby buyerGroup.Count() descending, supplier.Name
                 select new 
                 {
                     Supplier = supplier,
@@ -63,8 +81,8 @@ namespace LINQ
                 };
 
             Console.WriteLine(new string('-', 75));
-            Console.WriteLine("Group Join Result:");
-            foreach (var item in groupJoin)
+            Console.WriteLine("Left Outer Join Result:");
+            foreach (var item in leftOuterJoin)
             {
                 Console.WriteLine($"Supplier City: {item.Supplier.City}, Supplier Name: {item.Supplier.Name}");
                 foreach (var buyer in item.Buyers)
@@ -94,6 +112,25 @@ namespace LINQ
                 {
                     Console.WriteLine($"\tBuyer Name: { buyer.Name }");
                 }
+            }
+
+            var groupJoinAnonymousEmpty = 
+                from supplier in suppliers
+                join buyer in buyers on supplier.City equals buyer.City into buyerGroup
+                orderby buyerGroup.Count() descending, supplier.Name
+                from bg in buyerGroup.DefaultIfEmpty()
+                select new
+                {
+                    Supplier = supplier,
+                    BuyerName = bg?.Name ?? "No Buyer Found"
+                };
+
+            Console.WriteLine(new string('-', 75));
+            Console.WriteLine("Group Join with Anonymous object Result:");
+            foreach (var item in groupJoinAnonymousEmpty)
+            {
+                Console.WriteLine($"Supplier City: {item.Supplier.City}, Supplier Name: {item.Supplier.Name}");
+                Console.WriteLine($"\tBuyer Name: {item.BuyerName}");
             }
         }
     }
