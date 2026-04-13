@@ -49,6 +49,20 @@ namespace LINQ
                 Console.WriteLine($"City: {item.Buyer.City}, Type: {item.Buyer.Type}, Supplier: {item.SupplierName}, Buyer: {item.Buyer.Name}");
             }
 
+        var groupJoin = 
+                from supplier in suppliers
+                join buyer in buyers on supplier.City equals buyer.City into buyerGroup
+                select new { Supplier = supplier, Buyers = buyerGroup };
+
+            Console.WriteLine("Group Join Result:");
+            foreach (var item in groupJoin)
+            {
+                Console.WriteLine($"Supplier City: {item.Supplier.City}, Supplier Name: {item.Supplier.Name}");
+                foreach ( var buyer in item.Buyers )
+                {
+                    Console.WriteLine($"\tBuyer Name: { buyer.Name }");
+                }
+            }
         }
     }
 }
