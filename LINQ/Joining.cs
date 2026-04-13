@@ -52,6 +52,7 @@ namespace LINQ
         var groupJoin = 
                 from supplier in suppliers
                 join buyer in buyers on supplier.City equals buyer.City into buyerGroup
+                orderby buyerGroup.Count() descending, supplier.Name
                 select new { Supplier = supplier, Buyers = buyerGroup };
 
             Console.WriteLine("Group Join Result:");
