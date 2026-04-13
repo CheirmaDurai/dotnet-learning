@@ -20,6 +20,9 @@
 
             var joining = new Joining();
             joining.Samples();
+
+            var lambdaOperator = new LambdaOperator();
+            lambdaOperator.Samples();
         }
     }
 }
