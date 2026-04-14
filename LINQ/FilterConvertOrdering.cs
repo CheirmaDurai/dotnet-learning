@@ -14,8 +14,11 @@ namespace LINQ
             List<ICity> person = new List<ICity>()
             {
                 new Buyer { Id = 1, Name = "Mano", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
-                new Supplier { Id = 2, Name = "Supplier A", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
-                new Supplier { Id = 3, Name = "Supplier B", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" }
+                new Buyer { Id = 2, Name = "Saravanan", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 1, Name = "Suresh", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 2, Name = "Anbu", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 2, Name = "Sankar", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 3, Name = "Pravin", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
             };
 
             var filteredNumbers = mixedArray.OfType<int>();
@@ -58,8 +61,18 @@ namespace LINQ
             // LINQ Method syntax to concatenate two lists and order by single key
             var allSuppliers = suppliers.Concat(convertedSuppliers)
                                         .OrderBy(s => s.Id);
-            Console.WriteLine($"Total suppliers after concatenation: { allSuppliers.Count() } ");
+            Console.WriteLine($"Single key ordering - Total suppliers after concatenation: { allSuppliers.Count() } ");
             foreach(var supplier in allSuppliers) {
+                Console.WriteLine($"Id: { supplier.Id }, Supplier Name: { supplier.Name }, City: { supplier.City }");
+            }
+
+            Console.WriteLine(new string('-', 75));
+            // LINQ Method syntax to concatenate two lists and order by multiple keys
+            var allSuppliers2 = suppliers.Concat(convertedSuppliers)
+                                        .OrderBy(s => s.Id)
+                                        .ThenBy(s => s.Name);
+            Console.WriteLine($"Multiple key ordering - Total suppliers after concatenation: { allSuppliers2.Count() } ");
+            foreach(var supplier in allSuppliers2) {
                 Console.WriteLine($"Id: { supplier.Id }, Supplier Name: { supplier.Name }, City: { supplier.City }");
             }
 
