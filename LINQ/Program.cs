@@ -48,6 +48,7 @@
                 new LambdaOperator(),
                 new LambdaGrouping(),
                 new LambdaJoining()
+                new FilterConvertOrdering()
             };
             ExecuteSample(samples);
 
