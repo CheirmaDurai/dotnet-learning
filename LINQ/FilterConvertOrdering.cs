@@ -11,6 +11,13 @@ namespace LINQ
 
             List<int> intList = new List<int>();
 
+            List<ICity> person = new List<ICity>()
+            {
+                new Buyer { Id = 1, Name = "Mano", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 2, Name = "Supplier A", Type = "Retailer", City = "Chennai", State = "Tamil Nadu", Country = "India" },
+                new Supplier { Id = 3, Name = "Supplier B", Type = "Wholesaler", City = "Chennai", State = "Tamil Nadu", Country = "India" }
+            };
+
             var filteredNumbers = mixedArray.OfType<int>();
             Console.WriteLine($"Filtered integers from mixed array: { string.Join(", ", filteredNumbers) }");
 
@@ -28,6 +35,41 @@ namespace LINQ
                                 where number > 1
                                 select number;
             Console.WriteLine($"Filtered integers with let keyword using query syntax:{ string.Join(", ", filterWithLet) }");
+
+            Console.WriteLine(new string('-', 75));
+            var suppliers = person.OfType<Supplier>().ToList();
+            Console.WriteLine($"Number of suppliers in person list: { suppliers.Count } ");
+            var convertedSuppliers = person.OfType<Buyer>()
+                                    .ToList()
+                                    .ConvertAll(b =>
+                                        new Supplier
+                                        {
+                                            Id = b.Id,
+                                            Name = b.Name + " (Converted to Supplier from Buyer)",
+                                            Type = b.Type,
+                                            City = b.City,
+                                            State = b.State,
+                                            Country = b.Country
+                                        }
+                                    );
+            Console.WriteLine($"Converted suppliers: { convertedSuppliers.Count } ");
+
+            Console.WriteLine(new string('-', 75));
+            // LINQ Method syntax to concatenate two lists and order by single key
+            var allSuppliers = suppliers.Concat(convertedSuppliers)
+                                        .OrderBy(s => s.Id);
+            Console.WriteLine($"Total suppliers after concatenation: { allSuppliers.Count() } ");
+            foreach(var supplier in allSuppliers) {
+                Console.WriteLine($"Id: { supplier.Id }, Supplier Name: { supplier.Name }, City: { supplier.City }");
+            }
+
+            Console.WriteLine(new string('-', 75));
+            // List method to add range of items to existing list
+            suppliers.AddRange(convertedSuppliers);
+            Console.WriteLine($"Total suppliers after conversion: { suppliers.Count } ");
+            foreach(var supplier in suppliers) {
+                Console.WriteLine($"Id: { supplier.Id }, Supplier Name: { supplier.Name }, City: { supplier.City }");
+            }
         }
     }
 }
