@@ -29,7 +29,7 @@ namespace LINQ
         }
     }
 
-    class ExecutionTypes
+    class ExecutionTypes : ISamples
     {
         public void Samples()
         {

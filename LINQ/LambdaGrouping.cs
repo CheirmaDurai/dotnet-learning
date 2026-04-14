@@ -2,7 +2,7 @@ using Entities;
 
 namespace LINQ
 {
-    class LambdaGrouping
+    class LambdaGrouping : ISamples
     {
         public void Samples()
         {

@@ -2,7 +2,7 @@ using Entities;
 
 namespace LINQ
 {
-    class LambdaOperator
+    class LambdaOperator : ISamples
     {
         public void Samples()
         {

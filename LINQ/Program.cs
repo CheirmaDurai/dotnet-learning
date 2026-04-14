@@ -2,6 +2,14 @@
 {
     class Program
     {
+        private static void ExecuteSample(List<ISamples> samples)
+        {
+            foreach (var sample in samples)
+            {
+                sample.Samples();
+            }
+        }
+
         static void Main(string[] args)
         {
             var basicLINQ = new BasicLINQ();
@@ -29,6 +37,20 @@
 
             var lambdaJoining = new LambdaJoining();
             lambdaJoining.Samples();
+
+            List<ISamples> samples = new List<ISamples>()
+            {
+                new BasicLINQ(),
+                new ExecutionTypes(),
+                new ObjectExtraction(),
+                new GroupBy(),
+                new Joining(),
+                new LambdaOperator(),
+                new LambdaGrouping(),
+                new LambdaJoining()
+            };
+            ExecuteSample(samples);
+
         }
     }
 }

@@ -9,7 +9,7 @@ namespace LINQ
         public decimal Salary;
         public bool IsFullTime;
     }
-    class BasicLINQ
+    class BasicLINQ : ISamples
     {
         public void Samples()
         {

@@ -2,7 +2,7 @@ using Entities;
 
 namespace LINQ
 {
-    class Joining
+    class Joining : ISamples
     {
         public void Samples()
         {

@@ -2,7 +2,7 @@ using Entities;
 
 namespace LINQ
 {
-    class LambdaJoining
+    class LambdaJoining : ISamples
     {
         public void Samples()
         {

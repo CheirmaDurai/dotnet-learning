@@ -1,6 +1,6 @@
 namespace LINQ
 {
-    class GroupBy
+    class GroupBy : ISamples
     {
         public void Samples()
         {

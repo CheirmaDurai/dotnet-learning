@@ -25,7 +25,7 @@ namespace LINQ
         }
     }
 
-    class ObjectExtraction
+    class ObjectExtraction : ISamples
     {
         public void Samples()
         {
