@@ -51,6 +51,13 @@ namespace LINQ
 
             var skipTakeNumbers = numberList.SkipWhile(n => n < 4).TakeWhile(n => n > 4);
             Console.WriteLine($"Skip while less than 4 and take while greater than 4: {string.Join(", ", skipTakeNumbers)}");
+
+            var chunkedNumbers = numberList.Chunk(5);
+            Console.WriteLine("Chunked Numbers:");
+            foreach (var (index, chunk) in chunkedNumbers.Index())
+            {
+                Console.WriteLine($"Chunk {index}: {string.Join(", ", chunk)}");
+            }
         }
     }
 }
