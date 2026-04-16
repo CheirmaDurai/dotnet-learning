@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": ".NET Launch LINQ",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build LINQ",
+            "program": "${workspaceFolder}/LINQ/bin/Debug/net10.0/LINQ.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/LINQ",
+            "stopAtEntry": false,
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "justMyCode": true
+        }
+    ]
+}
