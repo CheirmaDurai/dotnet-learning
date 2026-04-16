@@ -1,3 +1,5 @@
+using Entities;
+
 namespace LINQ
 {
     class Votter

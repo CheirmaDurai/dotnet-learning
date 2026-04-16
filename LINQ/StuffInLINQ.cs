@@ -1,3 +1,5 @@
+using Entities;
+
 namespace LINQ
 {
     class StuffInLINQ : ISamples
@@ -58,6 +60,32 @@ namespace LINQ
             {
                 Console.WriteLine($"Chunk {index}: {string.Join(", ", chunk)}");
             }
+
+            var concatenatedNumbers = numberList.Concat(oddNumbers).ToList();
+            Console.WriteLine($"Concatenated Numbers: {string.Join(", ", concatenatedNumbers)}");
+
+            var aggregateNumbers = numberList.Aggregate(0, (a, b) => a + b);
+            Console.WriteLine($"Aggregate Numbers: {aggregateNumbers}");
+
+            var sumNumbers = numberList.Sum();
+            Console.WriteLine($"Sum of Numbers: {sumNumbers}");
+            var averageNumbers = numberList.Average();
+            Console.WriteLine($"Average of Numbers: {averageNumbers}");
+
+            Console.WriteLine($"Min of Numbers: {numberList.Min()}");
+            Console.WriteLine($"Max of Numbers: {numberList.Max()}");
+
+            List<Person> persons = new List<Person>()
+            {
+                new Person(){Name = "Ravin", Age = 5, Height = 2, Weight = 10},
+                new Person(){Name = "Durai", Age = 35, Height = 5.3M, Weight = 50},
+                new Person(){Name = "Pravin", Age = 16, Height = 4, Weight = 35},
+                new Person(){Name = "Raju", Age = 38, Height = 5.5M, Weight = 80},
+                new Person(){Name = "Muthu", Age = 18, Height = 5, Weight = 55},
+                new Person(){Name = "Saravanan", Age = 25, Height = 6, Weight = 65}
+            };
+            Console.WriteLine($"Min of Person age: {persons.Min(p => p.Age)}");
+            Console.WriteLine($"Max of Person age: {persons.Max(p => p.Age)}");
         }
     }
 }

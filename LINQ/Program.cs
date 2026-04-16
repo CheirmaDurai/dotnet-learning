@@ -22,7 +22,8 @@
                 new LambdaOperator(),
                 new LambdaGrouping(),
                 new LambdaJoining(),
-                new FilterConvertOrdering()
+                new FilterConvertOrdering(),
+                new StuffInLINQ()
             };
             ExecuteSample(samples);
 
