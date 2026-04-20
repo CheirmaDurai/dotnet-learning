@@ -86,6 +86,11 @@ namespace LINQ
             };
             Console.WriteLine($"Min of Person age: {persons.Min(p => p.Age)}");
             Console.WriteLine($"Max of Person age: {persons.Max(p => p.Age)}");
+
+            Console.WriteLine($"Any person older than 30: {persons.Any(p => p.Age > 30)}");
+            Console.WriteLine($"All persons older than 30: {persons.All(p => p.Age > 30)}");
+            var person = persons[1];
+            Console.WriteLine($"Contains a person with 25 year old: {persons.Contains(person)}");
         }
     }
 }
